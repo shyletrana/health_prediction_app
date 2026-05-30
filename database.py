@@ -1,0 +1,79 @@
+import sqlite3
+
+def create_table():
+    conn = sqlite3.connect("patients.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS patients(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        fullname TEXT,
+        dob TEXT,
+        email TEXT,
+        glucose REAL,
+        haemoglobin REAL,
+        cholesterol REAL,
+        remarks TEXT
+    )
+    """)
+
+    conn.commit()
+    conn.close()
+
+
+def insert_data(fullname,dob,email,glucose,haemoglobin,cholesterol,remarks):
+    conn = sqlite3.connect("patients.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    INSERT INTO patients
+    (fullname,dob,email,glucose,haemoglobin,cholesterol,remarks)
+    VALUES(?,?,?,?,?,?,?)
+    """,
+    (fullname,dob,email,glucose,haemoglobin,cholesterol,remarks))
+
+    conn.commit()
+    conn.close()
+
+
+def view_all():
+    conn = sqlite3.connect("patients.db")
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT * FROM patients")
+    data = cursor.fetchall()
+
+    conn.close()
+    return data
+
+
+def delete_data(id):
+    conn = sqlite3.connect("patients.db")
+    cursor = conn.cursor()
+
+    cursor.execute("DELETE FROM patients WHERE id=?",(id,))
+
+    conn.commit()
+    conn.close()
+
+
+def update_data(id,fullname,dob,email,glucose,haemoglobin,cholesterol,remarks):
+
+    conn = sqlite3.connect("patients.db")
+    cursor = conn.cursor()
+
+    cursor.execute("""
+    UPDATE patients
+    SET fullname=?,
+        dob=?,
+        email=?,
+        glucose=?,
+        haemoglobin=?,
+        cholesterol=?,
+        remarks=?
+    WHERE id=?
+    """,
+    (fullname,dob,email,glucose,haemoglobin,cholesterol,remarks,id))
+
+    conn.commit()
+    conn.close()
